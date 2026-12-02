@@ -1,0 +1,16 @@
+Exercise 1 - Pricing an American Style Equity Derivative (Binomial / CRR tree)
+Francis Ngwira - Advanced Quantitative Analysis in Finance
+
+Standard Black-Scholes inputs (set in main() of binomial_pricing_Ngwira_Francis.py)
+Parameter                 Value
+Underlying price (S)      110
+Strike (K)                100
+Risk-free rate (r)        0.05   (5%, continuously compounded)
+Volatility (sigma)        0.25   (25% per year)
+Time to maturity (T)      1.0    (years)
+Tree steps (main table)   500
+Convergence study steps   5, 50, 100, 500, 1000, 2000
+
+Options priced: European call, American call, European put, American put
+Outputs: price, delta, gamma, theta (per year and per day = per year / 365)
+Benchmark: Black-Scholes closed form for the European options

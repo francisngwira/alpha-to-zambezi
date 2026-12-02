@@ -1,0 +1,26 @@
+
+Monte Carlo: 10000 paths x 252 steps; up barrier=165.0, down barrier=82.5
+Option                       Price     Delta     Gamma   Theta/yr  Theta/day
+----------------------------------------------------------------------------
+Vanilla Call               19.0174    0.7623    0.0118    -7.2895   -0.01997
+Vanilla Put                 4.4091   -0.2352    0.0118    -2.7034   -0.00741
+Asian Call                 13.6468    0.7887    0.0161    -3.5016   -0.00959
+Asian Put                   1.7069   -0.1846    0.0161    -1.5181   -0.00416
+Barrier Up-In Call          7.0012    0.5241    0.0236    -8.9294   -0.02446
+Barrier Up-Out Call        12.0162    0.2363   -0.0122     1.6400    0.00449
+Barrier Up-In Put           0.0017    0.0002   -0.0000    -0.0014   -0.00000
+Barrier Up-Out Put          4.4074   -0.2373    0.0114    -2.7020   -0.00740
+Barrier Down-In Call        0.2251   -0.0240    0.0029    -2.3449   -0.00642
+Barrier Down-Out Call      18.7923    0.7844    0.0085    -4.9446   -0.01355
+Barrier Down-In Put         3.6337   -0.2300    0.0121    -5.1466   -0.01410
+Barrier Down-Out Put        0.7754   -0.0071   -0.0006     2.4432    0.00669
+
+Check 1: Monte Carlo vanilla vs Black-Scholes closed form
+  C: price 19.0174 vs 19.3051 | delta 0.7623 vs 0.7600 | gamma 0.0118 vs 0.0113 | theta -7.2895 vs -7.4893
+  P: price 4.4091 vs 4.4280 | delta -0.2352 vs -0.2400 | gamma 0.0118 vs 0.0113 | theta -2.7034 vs -2.7332
+
+Check 2: knock-in + knock-out = vanilla (price and theta; delta/gamma differ only by bump size)
+  BuiC + BuoC: price 19.0174 vs 19.0174 | theta -7.2895 vs -7.2895
+  BdiC + BdoC: price 19.0174 vs 19.0174 | theta -7.2895 vs -7.2895
+  BuiP + BuoP: price 4.4091 vs 4.4091 | theta -2.7034 vs -2.7034
+  BdiP + BdoP: price 4.4091 vs 4.4091 | theta -2.7034 vs -2.7034

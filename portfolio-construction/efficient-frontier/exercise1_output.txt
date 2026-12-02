@@ -1,0 +1,121 @@
+================================================================================
+PART 1 - ESTIMATION
+Expected returns vector (mu)
+       A    B     C     D
+mu  0.08  0.1  0.12  0.07
+
+Covariance matrix (Sigma = D R D)
+        A      B       C       D
+A  0.0225  0.009  0.0075  0.0015
+B  0.0090  0.040  0.0300  0.0040
+C  0.0075  0.030  0.0625  0.0025
+D  0.0015  0.004  0.0025  0.0100
+
+Most correlated pair: B and C (rho = 0.60)
+50/50 B+C volatility:  rho = 0 -> 16.01%   actual rho = 0.6 -> 20.16%   rho = 1 -> 22.50%
+Why it matters: B and C tend to move together, so holding both gives little
+diversification - their bad years tend to coincide. At rho = 0.6 the 50/50 mix keeps
+most of the risk it would have at rho = 1. They are also the two highest-return assets,
+so chasing return by loading up on both concentrates risk. The optimizer therefore leans
+on the low-correlation asset D (rho 0.1-0.2 with the others) to bring volatility down.
+
+================================================================================
+PART 2 - PORTFOLIO RETURN AND RISK FOR DIFFERENT WEIGHTS
+                            E[Rp]  sigma_p  Wtd avg sigma  Diversification benefit
+Portfolio                                                                         
+Equal weight (25/25/25/25)   9.25    12.35           17.5                     5.15
+100% A                       8.00    15.00           15.0                     0.00
+100% D                       7.00    10.00           10.0                     0.00
+B + C only (50/50)          11.00    20.16           22.5                     2.34
+A + D only (50/50)           7.50     9.42           12.5                     3.08
+Growth tilt (10/30/50/10)   10.50    17.42           21.0                     3.58
+Defensive (30/10/10/50)      8.10     9.08           14.0                     4.92
+(all figures in %; "Wtd avg sigma" = w'sigma, the volatility if all correlations were 1)
+
+Why diversification reduces variance even though expected returns do not change:
+  Return is linear in the weights:   E[Rp] = w'mu = 9.25% for equal weights - exactly the
+  average of the four returns. Mixing assets can never "lose" expected return this way.
+  Variance is not linear:  w'Sigma w = sum w_i^2 sigma_i^2  +  sum over i!=j of w_i w_j rho_ij sigma_i sigma_j
+  Equal weights: own-risk terms = 0.00844; cross terms = 0.00681 with the actual rho,
+  but 0.02219 if every rho were 1. Because every rho < 1, the cross terms shrink and
+  part of each asset's ups and downs is offset by the others.
+  Result: sigma_p = 12.35% vs a weighted-average sigma of 17.50% - the same
+  9.25% expected return for 5.15% less volatility. The lower the
+  correlations, the bigger this benefit; only if all rho = 1 would diversification do nothing.
+
+--------------------------------------------------------------------------------
+Full grid: every long-only mix of A, B, C, D in 5% steps = 1,771 portfolios (saved to weight_grid_Ngwira_Francis.csv)
+
+Lowest volatility on the grid
+   A   B   C    D  E[Rp]  sigma_p  Sharpe
+25.0 0.0 5.0 70.0   7.50     8.57  0.5249
+25.0 5.0 5.0 65.0   7.65     8.58  0.5420
+30.0 0.0 5.0 65.0   7.55     8.59  0.5297
+20.0 5.0 5.0 70.0   7.60     8.61  0.5343
+25.0 5.0 0.0 70.0   7.40     8.62  0.5102
+
+Highest Sharpe ratio on the grid
+   A    B    C    D  E[Rp]  sigma_p  Sharpe
+25.0  5.0 15.0 55.0   8.15     9.07  0.5680
+25.0 10.0 15.0 50.0   8.30     9.37  0.5658
+30.0  5.0 15.0 50.0   8.20     9.19  0.5656
+20.0  5.0 15.0 60.0   8.10     9.02  0.5654
+20.0 10.0 15.0 55.0   8.25     9.29  0.5653
+
+Highest volatility on the grid
+  A   B     C   D  E[Rp]  sigma_p  Sharpe
+0.0 0.0 100.0 0.0   12.0    25.00  0.3600
+0.0 5.0  95.0 0.0   11.9    24.36  0.3653
+5.0 0.0  95.0 0.0   11.8    23.91  0.3680
+(weights, E[Rp] and sigma_p in %)
+(compare with the exact optimizer answers in Part 4 - the grid gets close, the optimizer is exact)
+
+================================================================================
+PART 3 - EFFICIENT FRONTIER (selected grid points)
+ target E[Rp]  sigma_p     A     B     C     D
+         7.57     8.56 25.58  2.12  4.94 67.36
+         8.02     8.87 24.92  4.71 12.54 57.83
+         8.47     9.73 24.27  7.30 20.13 48.30
+         8.92    11.01 23.61  9.89 27.73 38.77
+         9.37    12.59 22.95 12.48 35.32 29.25
+         9.82    14.37 22.30 15.07 42.92 19.72
+        10.27    16.28 21.64 17.66 50.51 10.19
+        10.72    18.28 20.98 20.25 58.11  0.66
+        11.17    20.42 10.65 20.03 69.32  0.00
+        11.62    22.76  0.00 18.79 81.21  0.00
+
+================================================================================
+PART 4 - KEY PORTFOLIOS
+--------------------------------------------------------------------------------
+Global Minimum Variance (GMV), long only
+Expected return: 7.5666%   Volatility: 8.5602%   Sharpe (rf=3%): 0.5335
+            A     B     C      D
+weight  25.58  2.12  4.94  67.36
+--------------------------------------------------------------------------------
+Tangency / Max Sharpe portfolio, long only
+Expected return: 8.1791%   Volatility: 9.1162%   Sharpe (rf=3%): 0.5681
+            A     B      C      D
+weight  24.69  5.64  15.26  54.41
+--------------------------------------------------------------------------------
+Equal-weight portfolio (benchmark)
+Expected return: 9.2500%   Volatility: 12.3491%   Sharpe (rf=3%): 0.5061
+           A     B     C     D
+weight  25.0  25.0  25.0  25.0
+--------------------------------------------------------------------------------
+
+INTERPRETATION
+1. Efficient frontier: the curve is the lowest volatility achievable for each target return. Moving up,
+   weight shifts from D into C (see frontier_weights chart); D drops out at about 10.8% and the
+   top of the curve is 100% C. A, B and D lie to the right of the curve - each is inefficient on its own.
+2. GMV: 67.4% in D - the lowest-volatility asset that is also the least correlated with the rest.
+   Its volatility (8.56%) is below that of every individual asset, including D (10%),
+   while earning more (7.57% vs 7%). It uses only the covariance matrix, not expected returns.
+3. Tangency: the GMV mix plus more C and B. Adding 0.56% of volatility raises return by 0.61%,
+   giving the highest Sharpe ratio available (0.568) at rf = 3%. Beyond this point, each extra unit of
+   return costs more volatility than the CML requires, so going further up the frontier lowers the Sharpe ratio.
+4. CML: with a risk-free asset, every investor should hold the tangency portfolio, mixed with cash
+   (to lower risk) or leverage (to raise it). The line lies above the frontier everywhere except at the
+   tangency point, so cash + tangency beats any other risky portfolio at the same volatility.
+5. Equal weight: 9.25% return at 12.35% volatility (Sharpe 0.506). The frontier reaches the same return
+   at about 12.15%, and the CML at 11.00%. Naive diversification helps a lot versus single assets,
+   but optimizing the weights removes the remaining inefficiency.

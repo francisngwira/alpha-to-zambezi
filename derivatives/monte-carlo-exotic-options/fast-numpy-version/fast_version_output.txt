@@ -1,0 +1,29 @@
+
+Monte Carlo: 50000 paths x 252 steps; S=110, K=100, r=0.05, sigma=0.25, T=1; up barrier=165.0, down barrier=82.5
+Option                       Price   (s.e.)     Delta     Gamma   Theta/yr  Theta/day
+-------------------------------------------------------------------------------------
+Vanilla Call               19.3160   0.1039    0.7618    0.0115    -7.4948   -0.02053
+Vanilla Put                 4.4003   0.0382   -0.2385    0.0115    -2.7179   -0.00745
+Asian Call                 13.7732   0.0609    0.7949    0.0170    -3.5550   -0.00974
+Asian Put                   1.6116   0.0179   -0.1804    0.0170    -1.4634   -0.00401
+Barrier Up-In Call          7.2639   0.0985    0.5300    0.0261   -10.3456   -0.02834
+Barrier Up-Out Call        12.0521   0.0677    0.2296   -0.0146     2.8508    0.00781
+Barrier Up-In Put           0.0000   0.0000    0.0000    0.0000    -0.0001   -0.00000
+Barrier Up-Out Put          4.4003   0.0382   -0.2408    0.0115    -2.7178   -0.00745
+Barrier Down-In Call        0.2368   0.0093   -0.0226    0.0019    -0.6955   -0.00191
+Barrier Down-Out Call      19.0792   0.1043    0.7821    0.0096    -6.7993   -0.01863
+Barrier Down-In Put         3.5750   0.0380   -0.2300    0.0136    -3.3279   -0.00912
+Barrier Down-Out Put        0.8253   0.0116   -0.0108   -0.0021     0.6100    0.00167
+
+Check 1: Monte Carlo vanilla vs Black-Scholes closed form
+  C: price 19.3160 vs 19.3051 | delta 0.7618 vs 0.7600 | gamma 0.0115 vs 0.0113 | theta -7.4948 vs -7.4893
+  P: price 4.4003 vs 4.4280 | delta -0.2385 vs -0.2400 | gamma 0.0115 vs 0.0113 | theta -2.7179 vs -2.7332
+
+Check 2: knock-in + knock-out = vanilla (price and theta; delta/gamma differ only by bump size)
+  BuiC + BuoC: price 19.3160 vs 19.3160 | theta -7.4948 vs -7.4948
+  BdiC + BdoC: price 19.3160 vs 19.3160 | theta -7.4948 vs -7.4948
+  BuiP + BuoP: price 4.4003 vs 4.4003 | theta -2.7179 vs -2.7179
+  BdiP + BdoP: price 4.4003 vs 4.4003 | theta -2.7179 vs -2.7179
+
+Check 3: Asian options are cheaper than vanilla (averaging lowers volatility)
+  Asian call 13.7732 < vanilla call 19.3160; Asian put 1.6116 < vanilla put 4.4003

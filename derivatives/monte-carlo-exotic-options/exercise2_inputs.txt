@@ -1,0 +1,26 @@
+Exercise 2 - Pricing Asian and Barrier Equity Derivatives (Monte Carlo)
+Francis Ngwira - Advanced Quantitative Analysis in Finance
+
+Inputs (set in main() of monte_carlo_pricing_Ngwira_Francis.py)
+Parameter                 Value
+Underlying price (S)      110
+Strike (K)                100
+Risk-free rate (r)        0.05
+Volatility (sigma)        0.25
+Time to maturity (T)      1     (year)
+Simulated paths           10,000
+Time steps per path       252   (daily)
+Random seed               42    (reset before every repricing = common random numbers)
+Up barrier                165   (1.5 x S)
+Down barrier              82.5  (0.75 x S)
+
+Greeks by bump-and-reprice:
+  Spot bump h             1% of S for vanilla and Asian options; 5% of S for barrier options
+  Time bump               1 calendar day (1/365 year)
+  delta = [V(S+h) - V(S-h)] / 2h
+  gamma = [V(S+h) - 2V(S) + V(S-h)] / h^2
+  theta = [V(T - 1 day) - V(T)] / (1 day)
+
+Options priced (12): vanilla call/put, Asian call/put,
+  barrier up-in, up-out, down-in, down-out (call and put)
+Checks: vanilla vs Black-Scholes; knock-in + knock-out = vanilla

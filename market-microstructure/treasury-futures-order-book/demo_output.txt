@@ -1,0 +1,30 @@
+ZT (Tsy 2y), tick size 0.00390625, 11682 ticks loaded
+
+Start: 1528912481306696303 2018-06-13 17:54:41.306696
+End:   1528912565498007565 2018-06-13 17:56:05.498008 
+
+periodic_volume(ZT, end, 100)          = 1270
+ticks_per_period(ZT, start, end)       = 100
+weighted_book_balance(ZT, 10, end)     = -19457
+tick_liquidity(ZT, end, bid, 0, 2)     = True
+tick_liquidity(ZT, end, ask, 0, 8)     = True
+maximum(ZT, 'price', end, 100)          = 105.8515625
+minimum(ZT, 'price', end, 100)          = 105.84375
+maximum(ZT, 'qty', end, 100)            = 129.0
+minimum(ZT, 'qty', end, 100)            = 1.0
+maximum(ZT, 'bid 0 price', end, 100)    = 105.8515625
+minimum(ZT, 'bid 0 price', end, 100)    = 105.84375
+maximum(ZT, 'ask 0 qty', end, 100)      = 4289.0
+minimum(ZT, 'ask 0 qty', end, 100)      = 1.0
+
+Order book at end tick (level: bid price, bid size | ask price, ask size)
+  0: 105.851562      162 | 105.859375     2741
+  1: 105.843750     1837 | 105.867188     1582
+  2: 105.835938     2797 | 105.875000     1238
+  3: 105.828125     2750 | 105.882812      957
+  4: 105.820312     2144 | 105.890625      579
+  5: 105.812500     1511 | 105.898438      534
+  6: 105.804688      806 | 105.906250      480
+  7: 105.796875      521 | 105.914062      496
+  8: 105.789062     1362 | 105.921875      282
+  9: 105.781250      272 | 105.929688      157
