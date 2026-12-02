@@ -1,9 +1,5 @@
-# Advanced Quantitative Analysis in Finance - Portfolio Optimization
-# Francis Ngwira
-# October 18, 2026
-# Exercise 2: Black-Litterman - reproduce Example 2 from the lecture notes
-#             (He & Litterman / Goldman Sachs: 7 country equity indices,
-#              view = "Germany will outperform the rest of Europe by 5%")
+# Portfolio Construction: Black-Litterman
+# Francis Ngwira BA. Econ, MSF - Asset Management
 #
 # Built on the class code black_litterman_2.py. Changes vs. the class code are marked NEW.
 

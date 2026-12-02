@@ -1,6 +1,5 @@
-# Advanced Quantitative Analysis in Finance - Term Structure of Interest Rates
-# Francis Ngwira
-# September 2026
+# Fixed Income: Treasury Term Structure (3-Month Grid)
+# Francis Ngwira BA. Econ, MSF - Asset Management
 
 # Updated from Prof. Namini's class code to build a 3-month term structure:
 # 3-month spot and forward rates, discount factors, and reasonableness checks.

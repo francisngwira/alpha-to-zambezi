@@ -1,7 +1,5 @@
-# Advanced Quantitative Analysis in Finance - Equity Derivatives
-# Francis Ngwira
-# October 8, 2026
-# Exercise 2: Pricing an Asian and Barrier Equity Derivative
+# Equity Derivatives: Asian and Barrier Options (Monte Carlo)
+# Francis Ngwira BA. Econ, MSF - Asset Management
 
 import matplotlib.pyplot as plt
 import numpy as np

@@ -1,7 +1,5 @@
-# Advanced Quantitative Analysis in Finance - Equity Derivatives
-# Francis Ngwira
-# October  8, 2026
-# Exercise 1: Pricing an American Style Equity Derivative
+# Equity Derivatives: American Options (Binomial Tree)
+# Francis Ngwira BA. Econ, MSF - Asset Management
 
 import numpy as np
 import scipy.stats as si

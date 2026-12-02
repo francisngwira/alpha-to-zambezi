@@ -1,6 +1,5 @@
-# Advanced Quantitative Analysis in Finance - Equity Derivatives (Exercise 2) - FAST numpy version (optional extra)
-# Francis Ngwira
-# October 2026
+# Equity Derivatives: Asian and Barrier Options (Monte Carlo, fast numpy version)
+# Francis Ngwira BA. Econ, MSF - Asset Management
 #
 # Updated from Prof. Namini's monte_carlo_pricing.py to compute the Greek
 # sensitivities delta, gamma and theta for vanilla, Asian and Barrier options.

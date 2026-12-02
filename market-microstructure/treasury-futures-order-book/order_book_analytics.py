@@ -1,6 +1,6 @@
 """
-ZT (2-year Treasury Future) Order Book Analytics
-Advanced Quantitative Analysis in Finance
+Market Microstructure: Treasury Futures (ZT) Order Book Analytics
+Francis Ngwira BA. Econ, MSF - Asset Management
 
 Functions built on top of the provided Api class (api.py):
     periodic_volume(symbol, ending_timestamp, tick_lag)

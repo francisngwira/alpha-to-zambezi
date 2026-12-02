@@ -1,7 +1,5 @@
-# Advanced Quantitative Analysis in Finance - Portfolio Optimization
-# Francis Ngwira
-# October 18, 2026
-# Efficient Frontier (long-only mean-variance optimization)
+# Portfolio Construction: Efficient Frontier
+# Francis Ngwira BA. Econ, MSF - Asset Management
 #
 # portfolio performance -> min variance -> max Sharpe -> efficient_return -> efficient_frontier
 # using scipy.optimize.minimize with SLSQP, bounds (0, 1) and a sum-to-one constraint.
